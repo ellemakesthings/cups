@@ -1,0 +1,3 @@
+{ "name": "Cups", "short_name": "Cups", "description": "Log every cup of coffee as a little picture.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#E2553A", "theme_color": "#E2553A",
+  "icons": [ { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png" } ] }

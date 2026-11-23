@@ -1,0 +1,1 @@
+window.CUP_SIZES = {"americano": [435, 320], "cappuccino": [411, 320], "coldbrew": [177, 320], "cortado": [290, 320], "drip": [340, 320], "espresso": [489, 320], "flatwhite": [430, 320], "icedlatte": [275, 320], "latte": [318, 320], "matcha": [474, 320], "mocha": [286, 320], "olla": [349, 320], "pourover": [416, 320], "togo": [208, 320]};

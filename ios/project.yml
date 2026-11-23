@@ -1,0 +1,63 @@
+name: Cups
+options:
+  bundleIdPrefix: com.ellejansick
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 949H4P5KYZ   # Elle's personal team (free); widgets work without the paid account
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Cups:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cups/App
+      - path: Shared
+      - path: Cups/Assets.xcassets
+      - path: Cups/web            # the offline web app, copied by sync-web.sh
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: CupsWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ellejansick.cups
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Cups
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+        INFOPLIST_KEY_NSCameraUsageDescription: "Snap your cup to stamp it."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Pick a photo of your cup to stamp it."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  CupsWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CupsWidget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ellejansick.cups.widget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Cups
+        SKIP_INSTALL: YES
+    info:
+      path: CupsWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Cups
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  Cups:
+    build:
+      targets:
+        Cups: all
+        CupsWidget: all
