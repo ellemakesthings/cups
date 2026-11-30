@@ -6,6 +6,8 @@ Cups is a coffee log that feels like a café loyalty card. Each cup you drink be
 
 ![Cups: a full card, your own cut-out cup, the punch card, friends, the month](screenshots/cups-hero.png)
 
+**Watch the walkthrough:** [reels/Cups walkthrough.mp4](reels/Cups%20walkthrough.mp4) (vertical, with voiceover).
+
 ## What it does
 
 - **Stamp a cup.** Pick one of 14 cut-out cups (espresso to café de olla), or use **your own photo**: keep it round, or tap **Remove background** to cut your actual mug out into a sticker. That runs on the phone, so photos are never uploaded. Then add the strength, the time, where you were and a one-line note.
