@@ -1,5 +1,14 @@
 # Install guide
 
+Play it in your browser right now: **https://code-sketches-cyan.vercel.app/cups/play/**
+
+Or get the code (you need `git`, and Python 3 for the web app):
+
+```sh
+git clone https://github.com/ellemakesthings/cups.git
+cd cups
+```
+
 ## 1. The web app (phone or computer)
 
 `browser/` is a folder of web files. There's nothing to build.
@@ -9,7 +18,7 @@
 **On your computer:**
 
 ```sh
-cd ~/Desktop/"Code Sketches"/"004 - Cups"/browser
+cd browser
 python3 -m http.server 8000
 ```
 
@@ -43,19 +52,20 @@ Supabase's built-in email sends a few sign-in emails an hour, which is plenty fo
 
 You need a Mac with Xcode 16 or newer, `xcodegen` (`brew install xcodegen`), and an iPhone on iOS 17 or newer.
 
-1. **Move it out of iCloud first.** This Desktop syncs to iCloud, which breaks code signing:
+1. **Keep the clone out of iCloud.** Code signing breaks inside an iCloud-synced folder (Desktop or Documents with iCloud Drive on), so clone somewhere like `~/Developer`. Then, from the repo:
    ```sh
-   mkdir -p ~/Developer && cp -R ~/Desktop/"Code Sketches"/"004 - Cups"/ios ~/Developer/cups-ios && xattr -cr ~/Developer/cups-ios
-   cd ~/Developer/cups-ios && xcodegen generate && open Cups.xcodeproj
+   cd ios
+   ./sync-web.sh            # copies ../browser into the app; run again after any web change
+   xcodegen generate && open Cups.xcodeproj
    ```
-2. If friends are on, put the same URL and anon key into `Shared/Config.swift`.
+2. If friends are on, `sync-web.sh` already copied your URL and anon key from `browser/config.js` into the app.
 3. In Xcode, pick your team under **Signing & Capabilities** for both **Cups** and **CupsWidget**. If a bundle ID is taken, change `com.ellejansick.cups`, and change the widget's ID to match it plus `.widget`.
 4. Plug in the iPhone, choose it as the destination, and press **⌘R**. The first time, trust the developer app in **Settings ▸ General ▸ VPN & Device Management**.
 5. **Add the widget:** long-press the home screen ▸ **+** ▸ Cups ▸ choose a size. Then long-press the widget ▸ **Edit Widget** and paste your **widget key** from Cups ▸ Friends. Type `demo` to see sample data.
 
 With a free Apple account, the app stops opening after 7 days; plug in and press ⌘R to renew it. The widget reads from Supabase over the internet, so it doesn't need the paid account's App Groups.
 
-**Updating the web app inside the iPhone app:** the copy in `ios/Cups/web` comes from the working project. Run `FONTS=<fonts folder> ./sync-web.sh` there (`~/Desktop/shyt/Studio/cups/ios`), then rebuild.
+**Updating the web app inside the iPhone app:** change `browser/`, run `./sync-web.sh` in `ios/`, then rebuild.
 
 ## Troubleshooting
 

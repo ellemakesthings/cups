@@ -6,7 +6,7 @@ options:
 settings:
   base:
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: 949H4P5KYZ   # Elle's personal team (free); widgets work without the paid account
+    DEVELOPMENT_TEAM: ""   # pick your own team in Xcode (a free Apple account works; the widget doesn't need App Groups)
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
     MARKETING_VERSION: "0.1.0"

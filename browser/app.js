@@ -114,12 +114,12 @@ screens.today = () => {
       <div class="hd" style="margin-bottom:10px"><span class="label">This week</span><span class="label mute">${streak > 1 ? `<span class="streak">${streak}-day streak</span>` : ''}${weekTotal} ${weekTotal === 1 ? 'cup' : 'cups'}</span></div>
       <div class="dots">${dots}</div>
     </div>
-    <div style="margin-top:auto;padding:22px 20px 0"><button class="btn" id="log">${ICON.plus} Stamp a cup</button>${PREF.sample ? `<button class="label on-tomato" id="fresh" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:3px">These are sample cups. Start fresh</button>` : !CUPS.length ? `<button class="label on-tomato" id="sample" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:3px">New here? Try a sample month</button>` : ''}</div>
+    <div style="margin-top:auto;padding:22px 20px 0"><button class="btn" id="log">${ICON.plus} Stamp a cup</button>${PREF.sample ? `<button class="label on-tomato" id="fresh" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:3px">These are sample cups. Start fresh</button>` : CUPS.length < 3 ? `<button class="label on-tomato" id="sample" style="display:block;margin:14px auto 0;text-decoration:underline;text-underline-offset:3px">New here? Try a sample month</button>` : ''}</div>
   </div>${tabs('today')}`,
   mount(el) {
     el.querySelector('#log').onclick = () => logSheet();
     // a first-time visitor can fill the app with a sample month, then wipe just the samples
-    const sm = el.querySelector('#sample'); if (sm) sm.onclick = async () => { await seedDemo();
+    const sm = el.querySelector('#sample'); if (sm) sm.onclick = async () => { await seedDemo(true);
       // the sample always shows a morning already under way, whatever the real time is
       const t = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); return d.getTime(); };
       await tx('readwrite', st => [['flatwhite', t(7, 12), 'Home', ''], ['cortado', t(9, 40), 'The corner café', 'Best one this week.'], ['espresso', t(13, 5), 'Office kitchen', 'Needed this.']].forEach(([kind, at, where, note], i) => st.put({ id: 'dtoday' + i, kind, at, where, note })));
@@ -392,8 +392,9 @@ async function savePoster(y, m, cs, st) {
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
 // ---------------- demo data (?demo=1): a believable month and a half ----------------
-async function seedDemo() {
-  await tx('readwrite', st => st.clear());
+async function seedDemo(keepReal) {
+  if (keepReal) await tx('readwrite', st => CUPS.filter(e => /^d/.test(e.id)).forEach(e => st.delete(e.id)));   // the sample button keeps cups the visitor already stamped
+  else await tx('readwrite', st => st.clear());
   let s = 11; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const now = new Date(), start = new Date(now.getFullYear(), now.getMonth() - 1, 8);
   const places = ['Home', 'Home', 'Home', 'The corner café', 'Office kitchen', 'Blue door bakery'];

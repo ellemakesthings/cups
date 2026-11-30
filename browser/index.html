@@ -23,7 +23,7 @@
   input, textarea { font: inherit; color: inherit; }
   a { color: inherit; }
   #app { position: relative; width: min(100vw, 430px); height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--tomato); }
-  @media (min-width: 600px) { body { display: grid; place-items: center; } #app { height: min(100dvh, 900px); border-radius: 34px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.5), 0 0 0 10px #111; } }
+  @media (min-width: 600px) { body { display: grid; place-items: center; } #app { height: min(calc(100dvh - 48px), 900px); border-radius: 34px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.5), 0 0 0 10px #111; } }
   .scr { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; animation: in .3s var(--ease); }
   @keyframes in { from { opacity: 0; transform: translateY(6px); } }
   .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }

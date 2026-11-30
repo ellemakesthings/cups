@@ -40,4 +40,4 @@ The app, caffeine, photo cut-outs and widget designs are done and tested. **Frie
 - **Your photos:** `@imgly/background-removal`, run in the browser (about 40 MB downloaded once). Its license is fine for a personal project; check it before selling anything.
 - **Data:** IndexedDB on the phone (photos as files), copied to Supabase when signed in, minus photos, places and notes. Row-level security means you only see yourself and your friends.
 
-Built November 2026. Working project: `~/Desktop/shyt/Studio/cups`.
+Built November 2026. Play it at [code-sketches-cyan.vercel.app/cups/play](https://code-sketches-cyan.vercel.app/cups/play/), or see [INSTALL.md](INSTALL.md) to run your own copy.
